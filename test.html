@@ -1,0 +1,569 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Hyun 2</title>
+	<link href='https://fonts.googleapis.com/css?family=Annie Use Your Telescope' rel='stylesheet'>
+</head>
+<body>
+
+	<style type="text/css">
+		:root {
+			--accent-dark : #735351;
+			--accent-middle : #a99587;
+			--accent-light : #e4dbc0;
+			--titles : 'Annie Use Your Telescope';
+			--transparent-bg : rgba(255, 255, 255, .5);
+			--outline-size-txt : -5px; 
+			--outline-txt-style : 1px dashed var(--accent-dark); 
+		}
+
+		::-webkit-scrollbar {width: 5px; border-radius: 50px;}
+		::-webkit-scrollbar-track {background-color: var(--accent-light);}
+		::-webkit-scrollbar-thumb {background-color: var(--accent-middle);}
+
+		.container {
+			width: 98%;
+			height: 600px;
+			margin: auto;
+			overflow: hidden;
+			border: 1px solid;
+		}
+
+		/*NAVIGATION*/
+
+		.nav {
+			width: 60px;
+			height: 50px;
+			font-family: var(--titles);
+			font-size: 18px;
+			padding: 10px 0 0 10px;
+			position: absolute;
+			z-index: 99;
+			font-weight: bold;
+			box-sizing: border-box;
+		}
+
+		.menu {
+			width: 40px;
+			height: 40px;
+			background: url('https://i.goopics.net/4och17.png')center;
+			background-size: contain;
+			transition: 0.3s;
+			position: absolute;
+			box-sizing: border-box;
+		}
+
+		.menu:hover {
+			background: url('https://i.goopics.net/6ollsw.png')center;
+			background-size: contain;
+			transition: 0.3s;
+		}
+
+		.menu ul {
+			opacity: 0;
+			visibility: hidden;
+			transition: .5s;
+			transform: translateY(40px);
+			width: 100px;
+			list-style: none;
+		}
+
+		.menu:hover ul {
+			opacity: 1;
+			visibility: visible;
+			transform: translateY(0px);
+		}
+
+		.menu li {
+			color: var(--accent-light);
+		}
+
+		.menu ul li:hover {
+			color: var(--accent-middle);
+			cursor: pointer;	
+		}
+
+		/*BODY*/
+
+		.main {
+			width: 100%;
+			height: 100%;
+			background: black;/*A RETIRER*/
+		}
+
+		.page {
+			width: 100%;
+			height: 100%;
+			background: url('https://cdn.pixabay.com/photo/2021/06/17/08/16/abstract-6343004_960_720.jpg')center;
+			background-size: cover;
+		}
+
+		/*ABOUT*/
+
+		.about {
+			width: 100%;
+			height: 100%;
+			display: inline-flex;
+		}
+
+		.about-info {
+			width: 60%; 
+			height: 100%;
+		}
+
+		.about-info-content {
+			width: 90%; 
+			height: 300px; 
+			background: var(--transparent-bg); 
+			margin: auto; 
+			border-radius: 20px; 
+			outline-offset: var(--outline-size-txt); 
+			outline: var(--outline-txt-style); 
+			padding: 20px; 
+			box-sizing: border-box; 
+			text-align: justify;
+		}
+
+		.about-text {
+			width: 100%; 
+			height: 100%; 
+			box-sizing: border-box; 
+			padding-right: 10px; 
+			overflow: auto;
+		}
+
+		.align-right {justify-content: right;display: flex;}
+
+		.about-grid {
+			width: 40%;
+			height: 100%;
+			display: inline-flex;
+		}
+
+		.about-grid-1 {
+			width: 50%;
+			height: 100%;
+			position: relative;
+			left: 11%;
+			-webkit-clip-path: polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%);
+			clip-path: polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%);
+		}
+
+		.about-grid-2 {
+			width: 50%;
+			height: 100%;
+			-webkit-clip-path: polygon(25% 0%, 100% 0%, 100% 100%, 0% 100%);
+			clip-path: polygon(25% 0%, 100% 0%, 100% 100%, 0% 100%);
+		}
+
+		.vingt {height: 25%;}
+
+		.cinq {height: 50%;}
+
+		h1, h2 {
+			font-family: var(--titles);
+			color: var(--accent-dark);
+		}
+
+		h1 {font-size: 50px;text-align: center;
+			}
+		h2 {font-size: 25px;}
+
+		.align-right {justify-content: right;display: flex;}
+
+		.about-signature {
+			width: 50%; 
+			height: 70px; 
+			text-align: center;
+			font-size: 30px;
+			font-family: var(--titles); 
+			color: var(--accent-dark); 
+			font-weight: bold;
+		}
+
+		/*PERSONNALITE*/
+
+		.perso {
+			width: 100%;
+			height: 100%;
+			padding: 10px;
+			overflow: auto;
+			box-sizing: border-box;
+		}
+
+		.perso-container {
+			width: 90%; 
+			margin: auto; 
+			display: flex;
+		}
+
+		.perso-content {
+			width: 50%; 
+			height: 150px;  
+			box-sizing: border-box;
+		}
+
+		.perso-left {
+			border-top-right-radius: 20px; 
+			border-bottom-right-radius: 20px;
+			background: var(--transparent-bg);
+			padding: 20px;
+			text-align: justify; 
+			outline-offset: var(--outline-size-txt);
+			outline: var(--outline-txt-style);
+		}
+
+		.perso-right {
+			border-top-left-radius: 20px; 
+			border-bottom-left-radius: 20px;
+			padding: 20px; 
+			text-align: justify;
+			background: var(--transparent-bg);
+			outline-offset: var(--outline-size-txt);
+			outline: var(--outline-txt-style);
+		}
+
+		.arrow-right {
+			background: var(--accent-dark);
+			color: var(--accent-light);
+			font-family: var(--titles);
+			font-size: 35px;
+			display: flex;
+			justify-content: left;
+			align-items: center;
+			padding-left: 30px;
+			box-sizing: border-box;
+			-webkit-clip-path: polygon(0% 20%, 60% 20%, 60% 0%, 100% 50%, 60% 100%, 60% 80%, 0% 80%);
+			clip-path: polygon(0% 20%, 60% 20%, 60% 0%, 100% 50%, 60% 100%, 60% 80%, 0% 80%);
+		}
+
+		.arrow-left {
+			background: var(--accent-middle);
+			color: var(--accent-dark);
+			font-family: var(--titles);
+			font-size: 35px;
+			display: flex;
+			justify-content: right;
+			align-items: center;
+			padding-right: 30px;
+			box-sizing: border-box;
+			-webkit-clip-path: polygon(40% 0%, 40% 20%, 100% 20%, 100% 80%, 40% 80%, 40% 100%, 0% 50%);
+			clip-path: polygon(40% 0%, 40% 20%, 100% 20%, 100% 80%, 40% 80%, 40% 100%, 0% 50%);
+		}
+
+		/*APPARENCE*/
+
+		.app {
+			width: 90%;
+			height: 100%;
+			padding: 10px;
+			overflow: auto;
+			margin: auto;
+			box-sizing: border-box;
+			display: flex;
+		}
+
+		.app-grid {
+			width: 40%;
+			height: 100%;
+			display: inline-flex;
+		}
+
+		.app-grid-1 {
+			width: 50%;
+			height: 100%;
+		}
+
+		/*RELATIONS*/
+
+		.rel {
+			width: 95%; 
+			height: 100%; 
+			margin: auto; 
+			display: flex; 
+			padding: 20px;
+			box-sizing: border-box;
+			justify-content: space-around; 
+			flex-wrap: wrap; 
+			overflow: auto;
+		}
+
+		.relation {width: 200px; height: 350px; margin-bottom: 50px;}
+
+		.fc_rel {width: 100%; height: 150px; border-top-left-radius: 50%; border-top-right-radius: 50%;}
+
+		.info_rel {width: 100%; padding-bottom: 20px; box-sizing: border-box; outline-offset: var(--outline-size-txt);
+			outline: var(--outline-txt-style); background: var(--transparent-bg);}
+
+		.info_rel span {text-align: center; font-family: var(--titles); display: block; padding-top: 5px; }
+
+		.the_rel {width: 90%; text-align: justify; padding: 10px; box-sizing: border-box; height: 190px; margin: auto; overflow: auto;}
+	</style>
+
+
+	<div class="container">
+
+		<!--NAVIGATION-->
+		<div class="nav">
+			<div class="menu">
+				<ul>
+					<li onclick="show('Page1');">A propos</li>
+					<li onclick="show('Page2');">Personnalité</li>
+					<li onclick="show('Page3');">Apparence</li>
+					<li onclick="show('Page4');">Relations</li>
+				</ul>
+			</div><!--class menu-->
+		</div><!--class nav-->
+
+		<!--BODY -->
+		<div class="main">
+			
+			<!--PAGE 1-->
+			<div class="page" id="Page1">
+				<div class="about">
+					<div class="about-info">
+						<h1>Cher stalker</h1>
+						<div class="about-info-content">
+							<div class="about-text">
+								Pour commencer, tu t'es trompé. Je ne suis ni coréen ni japonais. Bon à vrai dire, je n'en sais rien. Je pourrais aussi bien être philipien ou vietnamien, aucune idée. Mais ce dont je suis sûr, c'est que je suis indien. Bon j'avoue, mon faciès ne fait pas du tout penser à ce beau pays qu'est l'Inde mais comme on le dit si souvent, les apparences sont trompeuses. J'ai été adopté par des indiens vivant en Amérique. Quand on ne part pas en Asie pour les vacances, c'est que notre famille vient nous rendre visite. Du coup, je me sens plus indo-américain qu'autre chose.<br><br>
+
+								J'habitais dans le Connecticut avant d'attérir à la Colonie. J'aime beaucoup ma maison, même avec la peste qui me sert de petite soeur. Ma chambre est si grande que tous mes jouets, depuis mon hochet de bébé, y tiennent (bon j'exagère un petit peu, le reste est dans le garage métamorphosé en débarras il y a belle lurette). En tout cas, y a tellement de babioles dans ma chambre que pour se repérer, il faut une carte. Et pour ne rien arranger, ma petite soeur y a installé son tipi à force de venir squatter (on peut aisément comprendre pourquoi elle m'épuise).<br><br>
+
+								Pour ce qui est des informations futiles, je suis né sous le signe du Scorpion le jour de la Toussaint (l'une des choses sûres qu'on sait de moi avant l'adoption). J'étais dans le club de pâtisserie du collège. En vérité, c'est ma petite soeur qui a insisté pour que je lui ramène plein de petits gâteaux. Mais comme je n'aime pas faire les choses à moitié, je me suis tellement impliqué que le professeur et mes camarades m'ont confié le double des clés de notre petite caisse. Du coup dans quelques années quand je postulerai à un job, je marquerais "trésorier" dans mon CV. Oh et je suis aussi papa d'un magnifique Beauceron ! Avec du recul, je me dis que je ne pouvais pas être plus cliché pour un fils d'Hadès...<br><br>
+
+								Hm...qu'est-ce que je peux partager d'autre...Ah oui ! Au collège, mes amis disaient que j'avais la côte auprès des filles parce qu'en chimie, je travaillais souvent avec trois des filles de la classe. Pff les garçons ne pensent qu'à ça à cet âge, vivement qu'on grandisse ! En fait, c'est plutôt moi qui m'arrangeais pour travailler avec elles. Elles sont super douées en chimie et très soucieuses de la réussite de leurs camarades. Je le sais car lorsque je leur posais des questions, elles rougissaient souvent parce qu'elles avaient trop peur de mal expliqué. Et quand je leur disais qu'elles étaient aussi pédagogue que la prof, elles étaient si flattées qu'elles baissaient les yeux ou commençaient à triturer leurs cheveux. Donc je n'ai pas eu de petite copine au collège. Franchement, ma petite soeur m'épuise déjà assez pour que je m'encombre d'une autre fille (de mon plein gré qui plus est, faut être fou).<br><br>
+							</div>
+						</div>
+
+						<div class="align-right">
+							<div class="about-signature">Hyun R. Vaidehi
+							</div>
+						</div>
+
+						<div class="align-right">
+							<div class="about-signature">
+								<img src="https://i.goopics.net/iox7qk.png" style="width: 40%; margin-top: -50px;">
+							</div>
+						</div>
+					</div>
+					<div class="about-grid">
+						<div class="about-grid-1">
+							<div class="vingt" style="background: url('https://i.goopics.net/c1reg8.jpg')center; background-size: cover;"></div>
+							<div class="cinq" style="background: url('https://i.goopics.net/k2sahp.gif')center; background-size: cover;"></div>
+							<div class="vingt" style="background: url('https://i.goopics.net/26wb4s.jpg')left center; background-size: cover;"></div>
+						</div>
+						<div class="about-grid-2">
+							<div class="cinq" style="background: url('https://i.goopics.net/i55jv5.gif')center; background-size: cover;"></div>
+							<div class="cinq" style="background: url('https://i.goopics.net/bwnmgp.jpg')center; background-size: cover;"></div>
+						</div>
+					</div>
+					
+				</div>
+			</div>
+
+			<!--PAGE 2-->
+			<div class="page" id="Page2">
+				<div class="perso">
+					<div class="perso-container">
+						<div class="perso-content perso-right">
+							<div class="about-text">
+								Plutôt calme. Sauf quand ma petite soeur teste ma patience ou que j'ai eu une mauvaise note à un devoir que j'ai préparé comme un malade ou encore quand je sors sans mon parapluie et qu'il pleut... en gros quand j'ai des soucis banals. Je ne suis pas la personne la plus spontanée qui soit, sauf peut-être pendant les cours de pâtisserie.
+							</div>
+						</div>
+						<div class="perso-content arrow-right">En gros, je suis</div>
+					</div><br>
+
+					<div class="perso-container">
+						<div class="perso-content arrow-left">Mes bons côtés</div>
+						<div class="perso-content perso-left">
+							<div class="about-text">
+								Je sais garder un secret. Ca implique que si un ami révèle un de mes secrets, je l'avale tout cru, mais ne parlons pas de choses qui fachent. Je suis très protecteur avec ceux que j'aime sans être étouffant parce que y a protection et protection (et non je ne vise pas du tout mon père mortel...)
+							</div>
+						</div>	
+					</div><br>
+
+					<div class="perso-container">
+						<div class="perso-content perso-right">
+							<div class="about-text">
+								Parce que le petit diable qui sommeille en moi sort parfois de son hibernation, je suis assez opportuniste et un peu impulsif sur les bords (la preuve quand je disais que ma patiente a des limites). 
+							</div>
+						</div>
+						<div class="perso-content arrow-right">Le côté obscur de la force</div>
+					</div><br>
+
+					<div class="perso-container">
+						<div class="perso-content arrow-left">Ok j'aime bien</div>
+						<div class="perso-content perso-left">
+							<div class="about-text">
+								Sans surprise, la nourriture. Je suis fan de riz au lait. Même si j'aime les pâtisseries, je suis plus salé que sucré. Team chaussettes blanches et popcorn salé. J'adooore le thé, les infusions. Les matins glacés, j'ai souvent une thermos remplie de thé à la citronnelle.
+							</div>
+						</div>	
+					</div><br>
+
+					<div class="perso-container">
+						<div class="perso-content perso-right">
+							<div class="about-text">
+								Je veux bien accepter certaine chose mais je suis totalement contre le fait de se ronger les ongles, de porter une grosse doudoune en plein été (sérieux les gens, j'ai chaud à votre place) et de dire bonjour à vingt heure. 
+							</div>
+						</div>
+						<div class="perso-content arrow-right">Hors de question</div>
+					</div>
+				</div>
+			</div>
+
+			<!--PAGE 3-->
+			<div class="page" id="Page3">
+
+				<div class="app">
+					<div class="app-grid">
+						<div class="app-grid-1">
+							<div class="vingt" style="background: url('https://i.goopics.net/c1reg8.jpg')center; background-size: cover;"></div>
+							<div class="cinq" style="background: url('https://i.pinimg.com/564x/7c/d4/fe/7cd4fe4c0f7210dbc7ec9e25845f7b3d.jpg')center; background-size: cover;"></div>
+							<div class="vingt" style="background: url('https://i.goopics.net/26wb4s.jpg')left center; background-size: cover;"></div>
+						</div>
+						<div class="app-grid-1">
+							<div class="cinq" style="background: url('https://i.goopics.net/i55jv5.gif')center; background-size: cover;"></div>
+							<div class="cinq" style="background: url('https://i.goopics.net/bwnmgp.jpg')center; background-size: cover;"></div>
+						</div>
+					</div>
+
+					<div class="about-info">
+						<h1>Alors, que dire...</h1>
+						
+						<div class="about-info-content">
+							<div class="about-text">
+								Pour commencer, tu t'es trompé. Je ne suis ni coréen ni japonais. Bon à vrai dire, je n'en sais rien. Je pourrais aussi bien être philipien ou vietnamien, aucune idée. Mais ce dont je suis sûr, c'est que je suis indien. Bon j'avoue, mon faciès ne fait pas du tout penser à ce beau pays qu'est l'Inde mais comme on le dit si souvent, les apparences sont trompeuses. J'ai été adopté par des indiens vivant en Amérique. Quand on ne part pas en Asie pour les vacances, c'est que notre famille vient nous rendre visite. Du coup, je me sens plus indo-américain qu'autre chose.<br><br>
+
+								J'habitais dans le Connecticut avant d'attérir à la Colonie. J'aime beaucoup ma maison, même avec la peste qui me sert de petite soeur. Ma chambre est si grande que tous mes jouets, depuis mon hochet de bébé, y tiennent (bon j'exagère un petit peu, le reste est dans le garage métamorphosé en débarras il y a belle lurette). En tout cas, y a tellement de babioles dans ma chambre que pour se repérer, il faut une carte. Et pour ne rien arranger, ma petite soeur y a installé son tipi à force de venir squatter (on peut aisément comprendre pourquoi elle m'épuise).<br><br>
+
+								Pour ce qui est des informations futiles, je suis né sous le signe du Scorpion le jour de la Toussaint (l'une des choses sûres qu'on sait de moi avant l'adoption). J'étais dans le club de pâtisserie du collège. En vérité, c'est ma petite soeur qui a insisté pour que je lui ramène plein de petits gâteaux. Mais comme je n'aime pas faire les choses à moitié, je me suis tellement impliqué que le professeur et mes camarades m'ont confié le double des clés de notre petite caisse. Du coup dans quelques années quand je postulerai à un job, je marquerais "trésorier" dans mon CV. Oh et je suis aussi papa d'un magnifique Beauceron ! Avec du recul, je me dis que je ne pouvais pas être plus cliché pour un fils d'Hadès...<br><br>
+
+								Hm...qu'est-ce que je peux partager d'autre...Ah oui ! Au collège, mes amis disaient que j'avais la côte auprès des filles parce qu'en chimie, je travaillais souvent avec trois des filles de la classe. Pff les garçons ne pensent qu'à ça à cet âge, vivement qu'on grandisse ! En fait, c'est plutôt moi qui m'arrangeais pour travailler avec elles. Elles sont super douées en chimie et très soucieuses de la réussite de leurs camarades. Je le sais car lorsque je leur posais des questions, elles rougissaient souvent parce qu'elles avaient trop peur de mal expliqué. Et quand je leur disais qu'elles étaient aussi pédagogue que la prof, elles étaient si flattées qu'elles baissaient les yeux ou commençaient à triturer leurs cheveux. Donc je n'ai pas eu de petite copine au collège. Franchement, ma petite soeur m'épuise déjà assez pour que je m'encombre d'une autre fille (de mon plein gré qui plus est, faut être fou).<br><br>
+							</div>
+						</div>
+					</div>
+					
+				</div>
+				
+			</div><!--class page id Page3 -->
+
+			<!--PAGE 4-->
+			<div class="page" id="Page4">
+				<div class="rel">
+
+					<div class="relation">
+
+						<div class="fc_rel" style=" background: url('https://66.media.tumblr.com/f34fab2cca14339d0580892625275ef3/tumblr_pzi0kc267H1xlv8m3o1_540.gif')center; background-size: cover;"></div>
+						<div class="info_rel">
+							<span><b>Nandini Khan</b>, <i>la mère</i></span>
+
+							<div class="the_rel">
+								La menace la plus virulente que ma mère m'ait dite c'était de me jeter dans les toilettes et de tirer la chasse d'eau. J'avais 2 ans. Depuis elle n'a pas manqué d'originalité. Ce que je déteste le plus chez elle, c'est quand j'oublie de sortir les poubelles et qu'elle pose le sac poubelle qui pue dans ma chambre "pour que je n'oublie pas la prochaine fois"... un véritable tyran.
+							</div>
+						</div>
+						
+					</div>
+
+					<div class="relation">
+
+						<div class="fc_rel" style=" background: url('https://media.giphy.com/media/69u9cJaOdjG1y/giphy.gif')center; background-size: cover;"></div>
+						<div class="info_rel">
+							<span><b>Rohan Vaidehi</b>, <i>le père</i></span>
+
+							<div class="the_rel">
+								Alors lui clairement, il a la fibre maternelle... Il est toujours sur mon dos, s'inquiète pour rien. Il essaie d'être un parent cool qui laisse un peu de liberté à son grand garçon (comme fait ma mère), mais il y arrive pas trop. Bon je ne vais pas me plaindre d'avoir un père qui s'inquiète pour moi.
+							</div>
+						</div>
+						
+					</div>
+
+					<div class="relation">
+
+						<div class="fc_rel" style=" background: url('https://i.goopics.net/rw6cys.jpg')center; background-size: cover;"></div>
+						<div class="info_rel">
+							<span><b>Hyuvika Vaidehi</b>, <i>la soeur</i></span>
+
+							<div class="the_rel">
+								L'insecte qui me sert de soeur... Bon habituellement je la traitre de moustique mais dans le fond, c'est mon précieux papillon (diurne parce que les papillons de nuit sont moches). <b>Hyu</b>vika (Hyun, Hyuvika...je sens que le futur enfant de mes parents s'appelera Hyulako...). Bref je disais, Hyuvika a trop d'énergie. Si même ses amies ne suivent pas le rythme quand elles viennent à la maison, imaginez combien je souffre au quotidien. Je suis si malheureux chez moi.
+							</div>
+						</div>
+						
+					</div>
+
+					<div class="relation">
+
+						<div class="fc_rel" style=" background: url('https://worldofolympians.fr/user/profile/joelle-castillo/profile-picture')center; background-size: cover;"></div>
+						<div class="info_rel">
+							<span><b>Joëlle Castillo</b>, <i>l'amie</i></span>
+
+							<div class="the_rel">
+								A venir. Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+								tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+								quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+								consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
+								cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
+								proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+							</div>
+						</div>
+						
+					</div>
+
+					<div class="relation">
+
+						<div class="fc_rel" style=" background: url('http://www.shropgeek.co.uk/wp-content/uploads/2015/05/we-need-you.jpg')center; background-size: cover;"></div>
+						<div class="info_rel">
+							<span><b>Peut-être toi</b>, <i>MI moi</i></span>
+
+							<div class="the_rel">
+								Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+								tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+								quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+								consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
+								cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
+								proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+							</div>
+						</div>
+						
+					</div>
+
+					<div class="relation">
+
+						<div class="fc_rel" style=" background: url('http://www.shropgeek.co.uk/wp-content/uploads/2015/05/we-need-you.jpg')center; background-size: cover;"></div>
+						<div class="info_rel">
+							<span><b>Peut-être toi</b>, <i>MI moi</i></span>
+
+							<div class="the_rel">
+								Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+								tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+								quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+								consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
+								cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
+								proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+							</div>
+						</div>
+						
+					</div>
+					
+
+				</div>
+			</div><!--class page id Page4 -->
+		</div><!--class main-->
+	</div><!--class container-->
+
+</body>
+
+<script type="text/javascript">
+	function show(elementID) {
+		var ele = document.getElementById(elementID);
+		if (!ele) {alert("no such element");
+		return;}
+		var pages = document.getElementsByClassName('page');
+		for(var i = 0; i < pages.length; i++) {pages[i].style.display = 'none';}
+		ele.style.display = 'block';}
+        
+</script>
+
+</html>
